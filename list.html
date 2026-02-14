@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="bg-green-500">
+    <div class="h-screen flex justify-center items-center">
+      <div class="w-[600px] min-h-[400px] bg-white rounded-lg">
+        <h1 class="text-green-500 text-3xl text-center font-bold my-5">
+          ToDo List
+        </h1>
+        <input
+          type="text"
+          id="todoInput"
+          placeholder="Add new Task"
+          class="w-[80%] border border-3 border-green-500 rounded-lg my-5 mx-2"
+        />
+        <button
+          class="bg-green-500 text-white rounded-lg w-[70px] font-bold mx-3"
+          onclick="btnAdd()"
+        >
+          ADD
+        </button>
+       <div id="todoList"></div>
+      </div>
+    </div>
+    <script>
+     function btnAdd() {
+    const input = document.getElementById("todoInput");
+    const list = document.getElementById("todoList");
+   
+
+    if (input.value.trim()=== "") {
+        alert("The field is empty");
+        return;
+    }
+
+    // 1. Create the container div for the task
+    const taskDiv = document.createElement("div");
+    taskDiv.className = "flex justify-between items-center p-3  mx-2";
+
+    // 2. Create the text element
+    const taskText = document.createElement("span");
+    taskText.innerText = input.value;
+    taskText.className = "flex-1 text-lg";
+
+    // 3. Create Button Container
+    const btnGroup = document.createElement("div");
+    btnGroup.className = "flex gap-2";
+
+    // 4. Create Edit Button
+    const editBtn = document.createElement("button");
+    editBtn.innerHTML = '<i class="fa-solid fa-pen-to-square"></i>';
+    editBtn.className = "text-blue-500 hover:text-blue-700";
+    editBtn.onclick = function() {
+        const newValue = prompt("Edit task:", taskText.innerText);
+        if (newValue !== null && newValue.trim() !== "") {
+            taskText.innerText = newValue.trim();
+        }
+    };
+
+    // 5. Create Delete Button
+    const deleteBtn = document.createElement("button");
+    deleteBtn.innerHTML = '<i class="fa-solid fa-trash"></i>';
+    deleteBtn.className = "text-red-500 hover:text-red-700";
+    deleteBtn.onclick = function() {
+        list.removeChild(taskDiv);
+    };
+
+    // 6. Assemble everything using appendChild
+    btnGroup.appendChild(editBtn);
+    btnGroup.appendChild(deleteBtn);
+    
+    taskDiv.appendChild(taskText);
+    taskDiv.appendChild(btnGroup);
+    
+    list.appendChild(taskDiv);
+
+    // Clear input
+    input.value = "";
+}
+    </script>
+  </body>
+</html>
